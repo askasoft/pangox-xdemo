@@ -25,6 +25,9 @@
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/tags/">{{I "demos.tags"}}<span>{{T .Loc "menu.demos.tags"}}</span></a></li>
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/uploads/">{{I "demos.uploads"}}<span>{{T .Loc "menu.demos.uploads"}}</span></a></li>
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/chiconv/">{{I "demos.chiconv"}}<span>{{T .Loc "menu.demos.chiconv"}}</span></a></li>
+					{{if and .AU .AU.IsDevel}}
+					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/sendmail/1/">{{I "demos.sendmail"}}<span>{{T .Loc "menu.demos.sendmail"}}</span></a></li>
+					{{end}}
 					{{if and .AU .AU.IsAdmin}}
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/tests/">{{I "demos.tests"}}<span>{{T .Loc "menu.demos.tests"}}</span></a></li>
 					{{end}}

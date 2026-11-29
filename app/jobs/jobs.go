@@ -21,6 +21,7 @@ const (
 	JobNamePetClear      = "PetClear"
 	JobNamePetCatGen     = "PetCatGen"
 	JobNamePetDogGen     = "PetDogGen"
+	JobNameDemoSendmail  = "DemoSendmail"
 )
 
 var (
@@ -65,13 +66,18 @@ func Starts() {
 	log.Info(Stats())
 }
 
-// AppendJob append job
+// AppendJob append job with default argument
 func AppendJob(tt *tenant.Tenant, name, locale string) error {
 	arg, err := CreateJobArg(tt, name)
 	if err != nil {
 		return err
 	}
 
+	return AppendJobWithArg(tt, name, locale, arg)
+}
+
+// AppendJobWithArg append job with argument
+func AppendJobWithArg(tt *tenant.Tenant, name, locale string, arg any) error {
 	param := xjm.MustEncode(arg)
 	if _, err := tt.JM().AppendJob(0, name, locale, param); err != nil {
 		return err

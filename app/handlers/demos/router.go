@@ -21,4 +21,10 @@ func Router(rg *xin.RouterGroup) {
 	pets.Router(rg.Group("/pets"))
 
 	chiconvAddHandlers(rg.Group("/chiconv"))
+
+	sg := rg.Group("/sendmail")
+	sg.Use(middles.RoleDevelProtect)
+
+	SendmailJobHandler.Router(sg.Group("/1"))
+	SendmailJobHandler.Router(sg.Group("/2"))
 }

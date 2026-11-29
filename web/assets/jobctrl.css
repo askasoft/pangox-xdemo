@@ -11,6 +11,13 @@ fieldset > form {
 	margin-bottom: 0;
 }
 
+.ui-form input[type="number"] {
+	width: 12em;
+}
+.ui-form .input-group > input[type="number"] {
+	width: 1%;
+}
+
 #job_tabs {
 	overflow-x: hidden;
 	overflow-y: auto;

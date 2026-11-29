@@ -140,7 +140,7 @@
 	}
 
 	function schedule_fields_init() {
-		schedule_field_init($('[name=schedule_pets_reset]'));
+		$('[name$=_schedule]').each(function() { schedule_field_init($(this)); });
 	}
 
 	//----------------------------------------------------

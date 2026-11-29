@@ -123,8 +123,6 @@ func JobChainAppendJob(tt *tenant.Tenant, name, locale string, cid int64, csq in
 // (e.g. a visibility filter selected by the user) that the generic chain continuation would
 // otherwise reset to the job's registered default.
 func JobChainAppendJobWithArg(tt *tenant.Tenant, name, locale string, cid int64, csq int, cdt bool, arg IArg) error {
-	tjm := tt.JM()
-
 	if ica, ok := arg.(IChainArg); ok {
 		ica.SetChain(csq, cdt)
 	} else {
@@ -132,7 +130,7 @@ func JobChainAppendJobWithArg(tt *tenant.Tenant, name, locale string, cid int64,
 	}
 
 	param := xjm.MustEncode(arg)
-	if _, err := tjm.AppendJob(cid, name, locale, param); err != nil {
+	if _, err := tt.JM().AppendJob(cid, name, locale, param); err != nil {
 		return err
 	}
 

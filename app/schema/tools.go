@@ -47,7 +47,7 @@ func (sm Schema) MigrateSchema(db *sqlx.DB) error {
 	logger := log.GetLogger("SQL")
 	logger.Info(str.PadCenter(" "+string(sm)+" ", 60, "="))
 
-	return xsqls.ApplyMigrations(db, string(sm), "migrations", data.FS, "sqls/"+app.DBType(), logger)
+	return xsqls.ApplyMigrations(db, string(sm), "migrations", data.FS, "sqls/updates", logger)
 }
 
 func (sm Schema) VacuumSchema(db *sqlx.DB) error {

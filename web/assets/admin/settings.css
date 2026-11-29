@@ -45,7 +45,7 @@ label[editor="%"] {
 }
 
 .schedule > div {
-	display: block !important;
+	display: block;
 }
 .schedule > .doms, .schedule > .dows, .schedule > .hours, .schedule + .desc {
 	border-top: 1px dashed var(--ui-lined-color, #ccc);

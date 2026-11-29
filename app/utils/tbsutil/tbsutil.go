@@ -105,3 +105,11 @@ func GetPetHabitsMap(locale string) *linkedhashmap.LinkedHashMap[string, string]
 func GetPetResetSequenceMap(locale string) *linkedhashmap.LinkedHashMap[string, string] {
 	return GetLinkedHashMap(locale, "pet.map.bool")
 }
+
+func GetDemoSendmailInsecureMap(locale string) *linkedhashmap.LinkedHashMap[string, string] {
+	return GetLinkedHashMap(locale, "demo.sendmail.map.insecure")
+}
+
+func GetDemoSendmailSmtputf8Map(locale string) *linkedhashmap.LinkedHashMap[string, string] {
+	return GetLinkedHashMap(locale, "demo.sendmail.map.smtputf8")
+}
