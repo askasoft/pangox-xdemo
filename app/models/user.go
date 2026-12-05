@@ -70,27 +70,27 @@ func (u *User) HasRole(role string) bool {
 }
 
 func (u *User) IsSuper() bool {
-	return u.HasRole(RoleSuper)
+	return u.Role == RoleSuper
 }
 
-func (u *User) IsDevel() bool {
+func (u *User) HasDevelRole() bool {
 	return u.HasRole(RoleDevel)
 }
 
-func (u *User) IsAdmin() bool {
+func (u *User) HasAdminRole() bool {
 	return u.HasRole(RoleAdmin)
 }
 
-func (u *User) IsEditor() bool {
+func (u *User) HasEditorRole() bool {
 	return u.HasRole(RoleEditor)
 }
 
-func (u *User) IsViewer() bool {
+func (u *User) HasViewerRole() bool {
 	return u.HasRole(RoleViewer)
 }
 
 func (u *User) IsApiOnly() bool {
-	return u.HasRole(RoleApiOnly)
+	return u.Role == RoleApiOnly
 }
 
 func (u *User) SetPassword(password string) {

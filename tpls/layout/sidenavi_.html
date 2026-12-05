@@ -25,10 +25,10 @@
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/tags/">{{I "demos.tags"}}<span>{{T .Loc "menu.demos.tags"}}</span></a></li>
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/uploads/">{{I "demos.uploads"}}<span>{{T .Loc "menu.demos.uploads"}}</span></a></li>
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/chiconv/">{{I "demos.chiconv"}}<span>{{T .Loc "menu.demos.chiconv"}}</span></a></li>
-					{{if and .AU .AU.IsDevel}}
+					{{if and .AU .AU.HasDevelRole}}
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/sendmail/1/">{{I "demos.sendmail"}}<span>{{T .Loc "menu.demos.sendmail"}}</span></a></li>
 					{{end}}
-					{{if and .AU .AU.IsAdmin}}
+					{{if and .AU .AU.HasAdminRole}}
 					<li class="nav-item"><a class="nav-link" href="{{.Base}}/demos/tests/">{{I "demos.tests"}}<span>{{T .Loc "menu.demos.tests"}}</span></a></li>
 					{{end}}
 				</ul>
@@ -48,7 +48,7 @@
 			</div>
 		</div>
 
-		{{if and .AU .AU.IsAdmin}}
+		{{if and .AU .AU.HasAdminRole}}
 		<div id="navi_admin" class="card">
 			<div class="card-header">
 				<a href="{{.Base}}/a/">{{I "admin"}}<span>{{T .Loc "menu.admin"}}</span></a>
@@ -67,7 +67,7 @@
 		{{end}}
 	</div>
 
-	{{if and .AU .AU.IsAdmin}}
+	{{if and .AU .AU.HasAdminRole}}
 	<div class="footnavi ui-sidenavi">
 		<ul class="nav">
 			<li class="nav-item"><a class="nav-link" href="{{.Base}}/a/settings/">{{I "admin.settings"}}<span>{{T .Loc "menu.admin.settings"}}</span></a></li>
