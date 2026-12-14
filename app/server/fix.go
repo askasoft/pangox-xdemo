@@ -1,6 +1,7 @@
 package server
 
 import (
+	"github.com/askasoft/pango/cpt"
 	"github.com/askasoft/pango/log"
 	"github.com/askasoft/pango/sqx/sqlx"
 	"github.com/askasoft/pango/str"
@@ -8,6 +9,7 @@ import (
 	"github.com/askasoft/pangox-xdemo/app/args"
 	"github.com/askasoft/pangox-xdemo/app/models"
 	"github.com/askasoft/pangox-xdemo/app/schema"
+	"github.com/askasoft/pangox-xdemo/app/utils/cptutil"
 	"github.com/askasoft/pangox-xdemo/app/utils/oldcpt"
 )
 
@@ -121,14 +123,31 @@ func fixUserPasswords(tx sqlx.Sqlx, sm schema.Schema, exec bool) error {
 	defer stmu.Close()
 
 	for _, user := range users {
-		if str.StartsWith(user.Password, "enc:") {
-			continue
-		}
+		var pwd string
 
-		oldCryptor := oldcpt.NewAes128CBCCryptor(user.Email)
-		pwd, err := oldCryptor.DecryptString(user.Password)
-		if err != nil {
-			return err
+		if str.StartsWith(user.Password, "enc:") {
+			if _, err := cptutil.UserpassCryptor.DecryptString(user.Password); err == nil {
+				continue
+			}
+
+			cryptor, err := cpt.NewAes256GCMCryptor(user.Email, "userpass")
+			if err != nil {
+				return err
+			}
+
+			plain, err := cryptor.DecryptString(user.Password[len("enc:"):])
+			if err != nil {
+				return err
+			}
+
+			pwd = plain
+		} else {
+			oldCryptor := oldcpt.NewAes128CBCCryptor(user.Email)
+			plain, err := oldCryptor.DecryptString(user.Password)
+			if err != nil {
+				return err
+			}
+			pwd = plain
 		}
 
 		user.SetPassword(pwd)

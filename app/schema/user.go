@@ -140,7 +140,9 @@ func (sm Schema) UpdateUser(tx sqlx.Sqlx, role string, user *models.User) (int64
 	sqb.Update(sm.TableUsers())
 	sqb.Setc("name", user.Name)
 	sqb.Setc("email", user.Email)
-	sqb.Setc("password", user.Password)
+	if user.Password != "" {
+		sqb.Setc("password", user.Password)
+	}
 	sqb.Setc("role", user.Role)
 	sqb.Setc("status", user.Status)
 	sqb.Setc("login_mfa", user.LoginMFA)

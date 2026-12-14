@@ -210,15 +210,7 @@ func UserUpdate(c *xin.Context) {
 
 	var cnt int64
 	err := app.SDB().Transaction(func(tx *sqlx.Tx) (err error) {
-		if user.Password == "" {
-			eu, err := tt.GetUser(tx, user.ID)
-			if err != nil {
-				return err
-			}
-
-			// NOTE: we need re-encrypt password, because password is encrypted by email
-			user.SetPassword(eu.GetPassword())
-		} else {
+		if user.Password != "" {
 			user.SetPassword(user.Password)
 		}
 

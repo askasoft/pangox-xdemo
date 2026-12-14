@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/askasoft/pango/str"
-	"github.com/askasoft/pangox/xwa/xpwds"
+	"github.com/askasoft/pangox-xdemo/app/utils/cptutil"
 )
 
 const (
@@ -94,7 +94,7 @@ func (u *User) IsApiOnly() bool {
 }
 
 func (u *User) SetPassword(password string) {
-	u.Password, _ = xpwds.Encrypt(u.Email, password)
+	u.Password, _ = cptutil.UserpassCryptor.EncryptString(password)
 }
 
 //-------------------------------------
@@ -105,6 +105,6 @@ func (u *User) GetUsername() string {
 }
 
 func (u *User) GetPassword() string {
-	pass, _ := xpwds.Decrypt(u.Email, u.Password)
+	pass, _ := cptutil.UserpassCryptor.DecryptString(u.Password)
 	return pass
 }
