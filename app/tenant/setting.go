@@ -94,12 +94,23 @@ func (tt *Tenant) Settings() map[string]string {
 	return tt.settings
 }
 
+func (tt *Tenant) ExpandVars(s string) string {
+	if s == "" || len(tt.variables) == 0 {
+		return s
+	}
+	return tt.VariablesReplacer().Replace(s)
+}
+
 func (tt *Tenant) SV(key string, defs ...string) string {
 	val := tt.settings[key]
 	if val == "" && len(defs) > 0 {
 		return defs[0]
 	}
 	return val
+}
+
+func (tt *Tenant) SVX(key string, defs ...string) string {
+	return tt.ExpandVars(tt.SV(key, defs...))
 }
 
 func (tt *Tenant) SVs(key string) []string {

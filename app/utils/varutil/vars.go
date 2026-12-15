@@ -48,7 +48,7 @@ func BuildVariables(v string) (Vars, error) {
 }
 
 func BuildVarReplacer(vars Vars) *strings.Replacer {
-	var kvs []string
+	kvs := make([]string, 0, len(vars))
 	for k, v := range vars {
 		kvs = append(kvs, "{{"+k+"}}", v)
 	}
