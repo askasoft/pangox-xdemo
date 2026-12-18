@@ -17,20 +17,20 @@ import (
 	"github.com/askasoft/pangox/xjm"
 )
 
-type JobCtxbinder func(c *xin.Context, h xin.H)
+type JobCtxBinder func(c *xin.Context, h xin.H)
 
-var JobCtxbinders = map[string]JobCtxbinder{}
+var jobCtxBinders = map[string]JobCtxBinder{}
 
-func RegisterJobCtxbinder(name string, jcr JobCtxbinder) {
-	JobCtxbinders[name] = jcr
+func RegisterJobCtxBinder(name string, jcr JobCtxBinder) {
+	jobCtxBinders[name] = jcr
 }
 
-type JobArgbinder func(c *xin.Context) (jobs.IChainArg, bool)
+type JobArgBinder func(c *xin.Context) (jobs.IChainArg, bool)
 
-var jobArgbinders = map[string]JobArgbinder{}
+var jobArgBinders = map[string]JobArgBinder{}
 
-func RegisterJobArgbinder(name string, jab JobArgbinder) {
-	jobArgbinders[name] = jab
+func RegisterJobArgBinder(name string, jab JobArgBinder) {
+	jobArgBinders[name] = jab
 }
 
 type JobChainInfo struct {
@@ -140,7 +140,7 @@ func (jcc *JobChainController) BindJobCtx(c *xin.Context, h xin.H) bool {
 
 	h["JobName"] = fjn
 
-	if jcb, ok := JobCtxbinders[fjn]; ok {
+	if jcb, ok := jobCtxBinders[fjn]; ok {
 		jcb(c, h)
 	}
 
@@ -148,7 +148,7 @@ func (jcc *JobChainController) BindJobCtx(c *xin.Context, h xin.H) bool {
 }
 
 func (jcc *JobChainController) BindJobArg(c *xin.Context, jn string) (jobs.IChainArg, bool) {
-	if jba, ok := jobArgbinders[jn]; ok {
+	if jba, ok := jobArgBinders[jn]; ok {
 		return jba(c)
 	}
 	return nil, false

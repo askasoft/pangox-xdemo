@@ -16,8 +16,8 @@ import (
 var PetClearJobHandler = handlers.NewJobHandler(newPetClearJobController)
 
 func init() {
-	handlers.RegisterJobCtxbinder(jobs.JobNamePetClear, bindPetClearJobCtx)
-	handlers.RegisterJobArgbinder(jobs.JobNamePetClear, bindPetClearJobArg)
+	handlers.RegisterJobCtxBinder(jobs.JobNamePetClear, bindPetClearJobCtx)
+	handlers.RegisterJobArgBinder(jobs.JobNamePetClear, bindPetClearJobArg)
 }
 
 func newPetClearJobController() handlers.JobCtrl {

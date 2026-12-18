@@ -18,8 +18,8 @@ import (
 var SendmailJobHandler = handlers.NewJobHandler(newSendmailJobController)
 
 func init() {
-	handlers.RegisterJobCtxbinder(jobs.JobNameDemoSendmail, bindSendmailJobCtx)
-	handlers.RegisterJobArgbinder(jobs.JobNameDemoSendmail, bindSendmailJobArg)
+	handlers.RegisterJobCtxBinder(jobs.JobNameDemoSendmail, bindSendmailJobCtx)
+	handlers.RegisterJobArgBinder(jobs.JobNameDemoSendmail, bindSendmailJobArg)
 }
 
 func newSendmailJobController() handlers.JobCtrl {

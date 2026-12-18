@@ -16,10 +16,10 @@ var PetCatGenJobHandler = handlers.NewJobHandler(newPetCatGenJobController)
 var PetDogGenJobHandler = handlers.NewJobHandler(newPetDogGenJobController)
 
 func init() {
-	handlers.RegisterJobCtxbinder(jobs.JobNamePetCatGen, func(c *xin.Context, h xin.H) { bindPetGenerateJobCtx(c, h, "cat") })
-	handlers.RegisterJobArgbinder(jobs.JobNamePetCatGen, bindPetGenerateJobArg)
-	handlers.RegisterJobCtxbinder(jobs.JobNamePetDogGen, func(c *xin.Context, h xin.H) { bindPetGenerateJobCtx(c, h, "dog") })
-	handlers.RegisterJobArgbinder(jobs.JobNamePetDogGen, bindPetGenerateJobArg)
+	handlers.RegisterJobCtxBinder(jobs.JobNamePetCatGen, func(c *xin.Context, h xin.H) { bindPetGenerateJobCtx(c, h, "cat") })
+	handlers.RegisterJobArgBinder(jobs.JobNamePetCatGen, bindPetGenerateJobArg)
+	handlers.RegisterJobCtxBinder(jobs.JobNamePetDogGen, func(c *xin.Context, h xin.H) { bindPetGenerateJobCtx(c, h, "dog") })
+	handlers.RegisterJobArgBinder(jobs.JobNamePetDogGen, bindPetGenerateJobArg)
 }
 
 func newPetCatGenJobController() handlers.JobCtrl {
