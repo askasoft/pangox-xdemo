@@ -21,6 +21,10 @@ const (
 	AL_USERS_IMPORT_CANCEL    = "users.import-cancel"
 	AL_SETTINGS_UPDATE        = "settings.update"
 	AL_SETTINGS_IMPORT        = "settings.import"
+	AL_FILES_DELETES          = "files.deletes"
+	AL_FILES_UPDATES          = "files.updates"
+	AL_DEMOS_SENDMAIL_START   = "demos.sendmail-start"
+	AL_DEMOS_SENDMAIL_CANCEL  = "demos.sendmail-cancel"
 	AL_PETS_CREATE            = "pets.create"
 	AL_PETS_UPDATE            = "pets.update"
 	AL_PETS_UPDATES           = "pets.updates"
@@ -33,8 +37,6 @@ const (
 	AL_PETS_CAT_CREATE_CANCEL = "pets.catgen-cancel"
 	AL_PETS_DOG_CREATE_START  = "pets.doggen-start"
 	AL_PETS_DOG_CREATE_CANCEL = "pets.doggen-cancel"
-	AL_FILES_DELETES          = "files.deletes"
-	AL_FILES_UPDATES          = "files.updates"
 )
 
 var AL_FUNACTS = []string{
@@ -50,8 +52,14 @@ var AL_FUNACTS = []string{
 	AL_USERS_DELETES,
 	AL_USERS_IMPORT_START,
 	AL_USERS_IMPORT_CANCEL,
+	AL_PETS_DOG_CREATE_START,
+	AL_PETS_DOG_CREATE_CANCEL,
 	AL_SETTINGS_UPDATE,
 	AL_SETTINGS_IMPORT,
+	AL_FILES_DELETES,
+	AL_FILES_UPDATES,
+	AL_DEMOS_SENDMAIL_START,
+	AL_DEMOS_SENDMAIL_CANCEL,
 	AL_PETS_CREATE,
 	AL_PETS_UPDATE,
 	AL_PETS_UPDATES,
@@ -64,8 +72,6 @@ var AL_FUNACTS = []string{
 	AL_PETS_CAT_CREATE_CANCEL,
 	AL_PETS_DOG_CREATE_START,
 	AL_PETS_DOG_CREATE_CANCEL,
-	AL_FILES_DELETES,
-	AL_FILES_UPDATES,
 }
 
 type AuditLogEx struct {

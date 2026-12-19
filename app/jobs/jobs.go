@@ -27,6 +27,7 @@ const (
 var (
 	JobStartAuditLogs = map[string]string{
 		JobNameUserCsvImport: models.AL_USERS_IMPORT_START,
+		JobNameDemoSendmail:  models.AL_DEMOS_SENDMAIL_START,
 		JobNamePetClear:      models.AL_PETS_CLEAR_START,
 		JobNamePetCatGen:     models.AL_PETS_CAT_CREATE_START,
 		JobNamePetDogGen:     models.AL_PETS_DOG_CREATE_START,
@@ -34,6 +35,7 @@ var (
 
 	JobCancelAuditLogs = map[string]string{
 		JobNameUserCsvImport: models.AL_USERS_IMPORT_CANCEL,
+		JobNameDemoSendmail:  models.AL_DEMOS_SENDMAIL_CANCEL,
 		JobNamePetClear:      models.AL_PETS_CLEAR_CANCEL,
 		JobNamePetCatGen:     models.AL_PETS_CAT_CREATE_CANCEL,
 		JobNamePetDogGen:     models.AL_PETS_DOG_CREATE_CANCEL,
