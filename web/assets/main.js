@@ -285,6 +285,7 @@ var main = {
 		}
 	},
 
+	// ui
 	ui_init: function($d) {
 		$d.find('.nav-tabs').each(function() { new bootstrap.Tab(this); });
 		$d.find('[data-spy="fieldset"]').fieldset();
@@ -300,7 +301,7 @@ var main = {
 
 	// list
 	list_init: function(name, sskey) {
-		var $l = $('#' + name + '_list'), $f = $('#' + name + '_listform'), tb = '#' + name + '_table';
+		var $l = $('#' + name + '_list'), $f = $('#' + name + '_listform');
 
 		if (!location.search) {
 			$f.formValues(main.ssload(sskey), true);
@@ -315,7 +316,7 @@ var main = {
 		$l.on('change', '.ui-pager select', function() {
 			$f.find('input[name="l"]').val($(this).val()).end().submit();
 		});
-		$l.on('sort.sortable', tb, function(evt, order) {
+		$l.on('sort.sortable', '.s-table', function(evt, order) {
 			$f.find('input[name="o"]').val(order);
 			$f.submit();
 		});
@@ -771,7 +772,26 @@ var main = {
 		}
 	},
 
-	init: function() {
+	clip_init: function() {
+		// ellipsis
+		function isEllipsised(el) {
+			return el.scrollHeight > el.clientHeight + 2;
+		}
+
+		$(document)
+			.on('mouseenter', '.clip2', function() {
+				$(this).toggleClass('ellipsised', isEllipsised(this));
+			})
+			.on('click', '.clip2', function() {
+				if (isEllipsised(this)) {
+					main.popup_message({
+						content: $(this).data('content') || $(this).html(),
+					}, this);
+					return false;
+				}
+			});
+	},
+	header_init: function() {
 		// header theme switch
 		$('#header .themedrop a').on('click', function(e) {
 			e.preventDefault();
@@ -799,7 +819,8 @@ var main = {
 			location.reload();
 			return false;
 		});
-
+	},
+	sidenavi_init: function() {
 		// sidenavi
 		$('#sidenavi i').each(function() {
 			$(this).attr('title', $(this).next('span').text());
@@ -810,6 +831,11 @@ var main = {
 			$(this).toggleClass('active');
 			$('body').toggleClass('minimal');
 		});
+	},
+	init: function() {
+		main.clip_init();
+		main.header_init();
+		main.sidenavi_init();
 
 		// summernote
 		main.summernote($('textarea[summernote]'));

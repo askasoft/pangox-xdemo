@@ -444,6 +444,19 @@ div.verr {
 .onerow * {
 	margin-bottom: 0.25rem;
 }
+.clip2 {
+	margin: 0;
+	display: -webkit-box;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+.clip2.ellipsised {
+	cursor: pointer;
+}
 
 /** toolbar **/
 .s-toolbar {
@@ -610,15 +623,8 @@ div.verr {
 	padding: 6px 8px;
 	margin: 0 0 5px 0;
 }
-
 .s-table td > p {
 	margin: 0;
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	overflow-wrap: anywhere;
 }
 .s-table td > pre {
 	max-height: 3em;

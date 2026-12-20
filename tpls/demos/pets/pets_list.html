@@ -33,12 +33,12 @@
 			</td>
 			<td class="gender">{{$.PetGenderMap.SafeGet $p.Gender $p.Gender}}</td>
 			<td class="born_at date">{{DATE $p.BornAt}}</td>
-			<td class="origin">{{$.PetOriginMap.SafeGet $p.Origin $p.Origin}}</td>
+			<td class="origin"><p class="clip2">{{$.PetOriginMap.SafeGet $p.Origin $p.Origin}}</p></td>
 			<td class="temper">{{$.PetTemperMap.SafeGet $p.Temper $p.Temper}}</td>
-			<td class="habits">{{range $h := $p.Habits}}<b>{{$.PetHabitsMap.SafeGet $h $h}}</b>{{end}}</td>
+			<td class="habits"><p class="clip2">{{range $h := $p.Habits}}{{$.PetHabitsMap.SafeGet $h $h}} {{end}}</p></td>
 			<td class="amount">{{$p.Amount}}</td>
 			<td class="price">{{$p.Price}}</td>
-			<td class="shop_name">{{$p.ShopName}}</td>
+			<td class="shop_name"><p class="clip2">{{$p.ShopName}}</p></td>
 			<td class="created_at ro">{{TIME $p.CreatedAt}}</td>
 			<td class="updated_at">{{TIME $p.UpdatedAt}}</td>
 		</tr>
@@ -59,12 +59,12 @@
 		</td>
 		<td class="gender"></td>
 		<td class="born_at date"></td>
-		<td class="origin"></td>
+		<td class="origin"><p class="clip2"></p></td>
 		<td class="temper"></td>
-		<td class="habits"></td>
+		<td class="habits"><p class="clip2"></p></td>
 		<td class="amount"></td>
 		<td class="price"></td>
-		<td class="shop_name"></td>
+		<td class="shop_name"><p class="clip2"></p></td>
 		<td class="created_at"></td>
 		<td class="updated_at"></td>
 	</tr>

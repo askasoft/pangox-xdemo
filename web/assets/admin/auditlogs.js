@@ -24,7 +24,34 @@
 				main.form_clear_invalid($f);
 				main.loadmask();
 			},
-			success: main.list_builder($('#auditlogs_list'), callback),
+			success: function(data) {
+				main.list_build($('#auditlogs_list'), data);
+
+				$('#auditlogs_table td.detail > p').each(function() {
+					var $p = $(this);
+					try {
+						var jo = JSON.parse($p.text());
+						var $t = $('<table class="table">'), $tb = $('<tbody>');
+						for (var k in jo) {
+							var v = jo[k];
+							if (typeof(v) != 'string') {
+								v = JSON.stringify(v);
+							}
+							$tb.append($('<tr>').append(
+								$('<td>').text(k),
+								$('<td>').append($('<pre>').text(v))
+							));
+						}
+						$p.data('content', $t.append($tb).html());
+					} catch (ex) {
+						console.log(ex);
+						// $b.append($('<pre>').text(detail));
+					}
+				});
+				if (callback) {
+					setTimeout(callback, 100);
+				}
+			},
 			error: main.form_ajax_error($f),
 			complete: main.unloadmask
 		});
@@ -124,40 +151,6 @@
 		return false;
 	}
 
-	function on_detail_click() {
-		var $b = $('#auditlogs_detail_popup .ui-popup-body').empty();
-
-		var detail = $(this).text();
-		if (!detail) {
-			return false;
-		}
-
-		try {
-			var jo = JSON.parse(detail);
-			var $t = $('<table class="table">'), $tb = $('<tbody>');
-			for (var k in jo) {
-				var v = jo[k];
-				if (typeof(v) != 'string') {
-					v = JSON.stringify(v);
-				}
-				$tb.append($('<tr>').append(
-					$('<td>').text(k),
-					$('<td>').append($('<pre>').text(v))
-				));
-			}
-			$b.append($t.append($tb));
-		} catch (ex) {
-			$b.append($('<pre>').text(detail));
-		}
-
-		$('#auditlogs_detail_popup').popup('toggle', this);
-		return false;
-	}
-
-	function auditlogs_detail_popup_shown() {
-		$('#auditlogs_detail_popup .ui-popup-body').prop('scrollTop', 0);
-	}
-
 	//----------------------------------------------------
 	// init
 	//
@@ -178,9 +171,6 @@
 			.on('submit', 'form', auditlogs_deletebat)
 			.on('click', '.ui-popup-footer button[type=submit]', auditlogs_deletebat);
 
-		$('#auditlogs_list').on('click', 'td.detail > p', on_detail_click);
-		$('#auditlogs_detail_popup')
-			.on('shown.popup', auditlogs_detail_popup_shown)
 	}
 
 	$(window).on('load', auditlogs_init);

@@ -10,6 +10,3 @@
 	width: 320px;
 	min-width: 320px;
 }
-#auditlogs_table td.detail > p {
-	cursor: pointer;
-}
