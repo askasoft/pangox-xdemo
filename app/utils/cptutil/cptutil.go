@@ -5,6 +5,7 @@ import (
 )
 
 var (
+	ConfigCryptor   *xcpts.XCryptor
 	LoginCryptor    *xcpts.XCryptor
 	TokenCryptor    *xcpts.XCryptor
 	SettingCryptor  *xcpts.XCryptor
@@ -12,6 +13,11 @@ var (
 )
 
 func Init(secret string) error {
+	configCryptor, err := xcpts.NewCryptor(secret, "config")
+	if err != nil {
+		return err
+	}
+
 	loginCryptor, err := xcpts.NewCryptor(secret, "login")
 	if err != nil {
 		return err
@@ -32,6 +38,7 @@ func Init(secret string) error {
 		return err
 	}
 
+	ConfigCryptor = configCryptor
 	LoginCryptor = loginCryptor
 	TokenCryptor = tokenCryptor
 	SettingCryptor = settingCryptor

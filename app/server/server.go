@@ -13,7 +13,6 @@ import (
 	"github.com/askasoft/pangox-xdemo/app"
 	"github.com/askasoft/pangox-xdemo/app/jobs"
 	"github.com/askasoft/pangox-xdemo/app/models"
-	"github.com/askasoft/pangox-xdemo/app/utils/cptutil"
 	"github.com/askasoft/pangox/xwa"
 	"github.com/askasoft/pangox/xwa/xhsvs"
 	"github.com/askasoft/pangox/xwa/xxins"
@@ -163,7 +162,7 @@ func initConfigs() {
 		log.Fatal(app.ExitErrCFG, err)
 	}
 
-	if err := cptutil.Init(app.Secret()); err != nil {
+	if err := setupCrypto(); err != nil {
 		log.Fatal(app.ExitErrCFG, err)
 	}
 }
@@ -202,7 +201,7 @@ func reloadConfigs() {
 		return
 	}
 
-	if err := cptutil.Init(app.Secret()); err != nil {
+	if err := setupCrypto(); err != nil {
 		log.Error(err)
 		return
 	}
