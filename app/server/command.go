@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"os"
@@ -13,6 +14,7 @@ import (
 	"github.com/askasoft/pango/str"
 	"github.com/askasoft/pangox-xdemo/app"
 	"github.com/askasoft/pangox-xdemo/app/server/gormdb"
+	"github.com/askasoft/pangox-xdemo/app/utils/kmsutil"
 	"github.com/askasoft/pangox-xdemo/data"
 	"github.com/askasoft/pangox-xdemo/tpls"
 	"github.com/askasoft/pangox-xdemo/txts"
@@ -61,6 +63,8 @@ func (s *service) Usage() {
 	fmt.Println("        <source>         specify setting files ({schema}.csv) directory to import.")
 	fmt.Println("    encrypt [key] [info] <str>  encrypt string.")
 	fmt.Println("    decrypt [key] [info] <str>  decrypt string.")
+	fmt.Println("    kmsencrypt <key-id> <str>   encrypt string with an AWS KMS key.")
+	fmt.Println("    kmsdecrypt <str>            decrypt string by AWS KMS.")
 	fmt.Println("    fix <target> -exec [schema]...")
 	fmt.Println("      target=userpass    fix user password (CBC -> GCM).")
 	fmt.Println("      target=sencrypt    encrypt secret setting values.")
@@ -95,6 +99,10 @@ func (s *service) Exec(cmd string) {
 		s.doEncrypt()
 	case "decrypt":
 		s.doDecrypt()
+	case "kmsencrypt":
+		s.doKMSEncrypt()
+	case "kmsdecrypt":
+		s.doKMSDecrypt()
 	case "export":
 		s.doExport()
 	case "import":
@@ -353,6 +361,46 @@ func cryptFlags() (k, i, v string) {
 		v, i = i, ""
 	}
 	return
+}
+
+func (s *service) doKMSEncrypt() {
+	kid, v := flag.Arg(1), flag.Arg(2)
+	if kid == "" {
+		fmt.Fprintln(os.Stderr, "Missing kmsencrypt <key-id>")
+		os.Exit(app.ExitErrARG)
+	}
+	if v == "" {
+		fmt.Fprintln(os.Stderr, "Missing kmsencrypt <str>")
+		os.Exit(app.ExitErrARG)
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), kmsDecryptTimeout)
+	defer cancel()
+
+	es, err := kmsutil.Encrypt(ctx, kid, v)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(app.ExitErrCFG)
+	}
+	fmt.Println(es)
+}
+
+func (s *service) doKMSDecrypt() {
+	v := flag.Arg(1)
+	if v == "" {
+		fmt.Fprintln(os.Stderr, "Missing kmsdecrypt <str>")
+		os.Exit(app.ExitErrARG)
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), kmsDecryptTimeout)
+	defer cancel()
+
+	es, err := kmsutil.Decrypt(ctx, v)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(app.ExitErrCFG)
+	}
+	fmt.Println(es)
 }
 
 func (s *service) doFix() {
