@@ -256,9 +256,7 @@ func (ucij *UserCsvImportJob) importRecord(rec *csvUserRecord) error {
 		if err == nil {
 			user.ID = eu.ID
 
-			if rec.Password == "" {
-				user.Password = eu.Password
-			} else {
+			if rec.Password != "" {
 				user.SetPassword(rec.Password)
 			}
 

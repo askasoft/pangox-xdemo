@@ -55,7 +55,7 @@ func fixSettingSecretValues(sm schema.Schema, tx sqlx.Sqlx, encrypt, exec bool) 
 	}
 
 	if done > 0 || skip > 0 {
-		log.Infof("[%s]: %d %s, %d skipped", sm, done, map[bool]string{true: "encrypted", false: "decrypted"}[encrypt], skip)
+		log.Infof("[%s]: %d %s, %d skipped", sm, done, str.If(encrypt, "encrypted", "decrypted"), skip)
 	}
 
 	return nil
@@ -68,7 +68,7 @@ func fixSettingSecretValue(stg *models.Setting, encrypt bool) (bool, error) {
 
 	if encrypt {
 		if stg.IsSecretEncrypted() {
-			return false, nil
+			return false, stg.DecryptSecretValue()
 		}
 		return true, stg.EncryptSecretValue()
 	}

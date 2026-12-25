@@ -7,6 +7,7 @@ import (
 
 	"github.com/askasoft/pango/ini"
 	"github.com/askasoft/pango/log"
+	"github.com/askasoft/pango/str"
 	"github.com/askasoft/pangox-xdemo/app"
 	"github.com/askasoft/pangox-xdemo/app/utils/cptutil"
 	"github.com/askasoft/pangox-xdemo/app/utils/kmsutil"
@@ -60,7 +61,7 @@ func decryptIniValues() error {
 		return nil
 	}
 
-	var count int
+	items := []string{}
 	for _, sec := range cfg.Sections() {
 		for _, key := range sec.Keys() {
 			val := sec.GetString(key)
@@ -74,12 +75,12 @@ func decryptIniValues() error {
 			}
 
 			sec.Set(key, plain)
-			count++
+			items = append(items, "["+sec.Name()+"] "+key)
 		}
 	}
 
-	if count > 0 {
-		log.Infof("Decrypted %d encrypted config value(s)", count)
+	if len(items) > 0 {
+		log.Infof("Decrypted %d encrypted config value(s): %s", len(items), str.Join(items, ", "))
 	}
 
 	return nil

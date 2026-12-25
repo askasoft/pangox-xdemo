@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/askasoft/gogormx v1.0.13
 	github.com/askasoft/pango v1.2.23
-	github.com/askasoft/pangox v1.2.22
+	github.com/askasoft/pangox v1.2.23
 	github.com/askasoft/pangox-assets v1.1.17
 	github.com/crewjam/saml v0.6.5
 	github.com/go-ldap/ldap/v3 v3.4.15

@@ -61,8 +61,8 @@ func (s *service) Usage() {
 	fmt.Println("    import <target> <source>")
 	fmt.Println("      target=settings    import settings to database.")
 	fmt.Println("        <source>         specify setting files ({schema}.csv) directory to import.")
-	fmt.Println("    encrypt [key] [info] <str>  encrypt string.")
-	fmt.Println("    decrypt [key] [info] <str>  decrypt string.")
+	fmt.Println("    encrypt [key] <info> <str>  encrypt string.")
+	fmt.Println("    decrypt [key] <info> <str>  decrypt string.")
 	fmt.Println("    kmsencrypt <key-id> <str>   encrypt string with an AWS KMS key.")
 	fmt.Println("    kmsdecrypt <str>            decrypt string by AWS KMS.")
 	fmt.Println("    fix <target> -exec [schema]...")
@@ -354,11 +354,15 @@ func (s *service) doDecrypt() {
 func cryptFlags() (k, i, v string) {
 	k, i, v = flag.Arg(1), flag.Arg(2), flag.Arg(3)
 	switch {
+	case k == "" && i == "" && v == "":
+		fmt.Fprintln(os.Stderr, "Missing <info> <str>")
+		os.Exit(app.ExitErrARG)
 	case i == "" && v == "": // <str> only
+		fmt.Fprintln(os.Stderr, "Missing hkdfinfo <info>")
+		os.Exit(app.ExitErrARG)
+	case v == "": // <info> <str> only
 		initConfigs()
-		k, v = app.Secret(), k
-	case v == "": // [key] <str>
-		v, i = i, ""
+		k, i, v = app.Secret(), k, i
 	}
 	return
 }
@@ -406,7 +410,7 @@ func (s *service) doKMSDecrypt() {
 func (s *service) doFix() {
 	sub := flag.Arg(1)
 	if sub == "" {
-		fmt.Fprintln(os.Stderr, "Missing fix <target>.")
+		fmt.Fprintln(os.Stderr, "Missing fix <target>")
 		os.Exit(app.ExitErrARG)
 	}
 
