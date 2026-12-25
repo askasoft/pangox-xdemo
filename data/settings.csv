@@ -1,4 +1,5 @@
 ﻿Name,Value,Style,Required,Secret,Viewer,Editor,Validation
+tenant_user_limit,10,N,FALSE,FALSE,$,$,min=0
 tenant_vars,,T,FALSE,FALSE,A,A,vars
 secure_login_method,P,R,TRUE,FALSE,A,A,
 secure_login_mfa,,R,FALSE,FALSE,A,A,

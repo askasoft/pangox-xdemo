@@ -38,7 +38,10 @@ func UserUpdates(c *xin.Context) {
 
 	var cnt int64
 	err := app.SDB().Transaction(func(tx *sqlx.Tx) (err error) {
-		cnt, err = tt.UpdateUsers(tx, au, uua)
+		err = tt.CheckUserLimit(tx, func() (err error) {
+			cnt, err = tt.UpdateUsers(tx, au, uua)
+			return
+		})
 		if err != nil {
 			return
 		}
@@ -48,6 +51,9 @@ func UserUpdates(c *xin.Context) {
 		return
 	})
 	if err != nil {
+		if userLimitError(c, err) {
+			return
+		}
 		c.AddError(err)
 		c.JSON(http.StatusInternalServerError, middles.E(c))
 		return

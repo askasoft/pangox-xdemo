@@ -260,8 +260,11 @@ func (ucij *UserCsvImportJob) importRecord(rec *csvUserRecord) error {
 				user.SetPassword(rec.Password)
 			}
 
-			cnt, err := tt.UpdateUser(tx, ucij.Arg.Role, user)
-			if err != nil {
+			var cnt int64
+			if err := tt.CheckUserLimit(tx, func() (err error) {
+				cnt, err = tt.UpdateUser(tx, ucij.Arg.Role, user)
+				return
+			}); err != nil {
 				return err
 			}
 
@@ -286,7 +289,9 @@ func (ucij *UserCsvImportJob) importRecord(rec *csvUserRecord) error {
 		user.SetPassword(pwd)
 		user.Secret = ran.RandInt63()
 
-		if err := tt.CreateUser(tx, user); err != nil {
+		if err := tt.CheckUserLimit(tx, func() error {
+			return tt.CreateUser(tx, user)
+		}); err != nil {
 			return err
 		}
 
@@ -295,6 +300,13 @@ func (ucij *UserCsvImportJob) importRecord(rec *csvUserRecord) error {
 
 		return nil
 	})
+
+	var ule *tenant.UserLimitError
+	if errors.As(err, &ule) {
+		ucij.IncFailure()
+		ucij.Logger.Warnf(tbs.GetText(ucij.Locale(), "user.import.csv.step.limited"), ucij.Progress(), user.Name, user.Email, ule.Limit)
+		return nil
+	}
 	return err
 }
 

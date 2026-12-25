@@ -3,7 +3,10 @@ package schema
 import (
 	"time"
 
+	"github.com/askasoft/pango/ini"
+	"github.com/askasoft/pango/sqx"
 	"github.com/askasoft/pango/sqx/sqlx"
+	"github.com/askasoft/pango/str"
 	"github.com/askasoft/pangox-xdemo/app/args"
 	"github.com/askasoft/pangox-xdemo/app/models"
 	"github.com/askasoft/pangox/xwa/xsqbs"
@@ -202,4 +205,25 @@ func (sm Schema) UpdateUsers(tx sqlx.Sqlx, au *models.User, uua *args.UserUpdate
 	sql, args := sqb.Build()
 
 	return tx.Update(sql, args...)
+}
+
+func (sm Schema) CountLimitedUsers(tx sqlx.Sqlx) (cnt int, err error) {
+	roles := str.Fields(ini.GetString("tenant", "userLimitedRoles"))
+	if len(roles) == 0 {
+		return 0, nil
+	}
+
+	sqb := tx.Builder()
+
+	sqb.Count()
+	sqb.From(sm.TableUsers())
+	sqb.In("role", roles)
+	sqb.Eq("status", models.UserActive)
+	if exclude := ini.GetString("tenant", "userLimitExclude"); exclude != "" {
+		sqb.NotILike("email", sqx.StringLike(exclude))
+	}
+	sql, args := sqb.Build()
+
+	err = tx.Get(&cnt, sql, args...)
+	return
 }

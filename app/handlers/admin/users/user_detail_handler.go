@@ -136,6 +136,17 @@ func userBind(c *xin.Context) *models.User {
 	return user
 }
 
+func userLimitError(c *xin.Context, err error) bool {
+	var ule *tenant.UserLimitError
+	if !errors.As(err, &ule) {
+		return false
+	}
+
+	c.AddError(errors.New(tbs.Format(c.Locale, "user.error.limited", ule.Limit)))
+	c.JSON(http.StatusBadRequest, middles.E(c))
+	return true
+}
+
 func userHandleUpdateError(c *xin.Context, user *models.User, err error) bool {
 	if err == nil {
 		return false
@@ -149,6 +160,10 @@ func userHandleUpdateError(c *xin.Context, user *models.User, err error) bool {
 		}
 		c.AddError(err)
 		c.JSON(http.StatusBadRequest, middles.E(c))
+		return true
+	}
+
+	if userLimitError(c, err) {
 		return true
 	}
 
@@ -176,7 +191,9 @@ func UserCreate(c *xin.Context) {
 	user.UpdatedAt = user.CreatedAt
 
 	err := app.SDB().Transaction(func(tx *sqlx.Tx) error {
-		if err := tt.CreateUser(tx, user); err != nil {
+		if err := tt.CheckUserLimit(tx, func() error {
+			return tt.CreateUser(tx, user)
+		}); err != nil {
 			return err
 		}
 
@@ -216,7 +233,10 @@ func UserUpdate(c *xin.Context) {
 
 		user.UpdatedAt = time.Now()
 
-		cnt, err = tt.UpdateUser(tx, au.Role, user)
+		err = tt.CheckUserLimit(tx, func() (err error) {
+			cnt, err = tt.UpdateUser(tx, au.Role, user)
+			return
+		})
 		if err != nil {
 			return
 		}
