@@ -63,8 +63,8 @@ func (s *service) Usage() {
 	fmt.Println("        <source>         specify setting files ({schema}.csv) directory to import.")
 	fmt.Println("    encrypt [key] <info> <str>  encrypt string.")
 	fmt.Println("    decrypt [key] <info> <str>  decrypt string.")
-	fmt.Println("    kmsencrypt <key-id> <str>   encrypt string with an AWS KMS key.")
-	fmt.Println("    kmsdecrypt <str>            decrypt string by AWS KMS.")
+	fmt.Println("    kmsencrypt <key> <str>  encrypt string with an AWS KMS key.")
+	fmt.Println("    kmsdecrypt <str>        decrypt string by AWS KMS.")
 	fmt.Println("    fix <target> -exec [schema]...")
 	fmt.Println("      target=userpass    fix user password (CBC -> GCM).")
 	fmt.Println("      target=sencrypt    encrypt secret setting values.")
@@ -335,20 +335,22 @@ func (s *service) doImport() {
 
 func (s *service) doEncrypt() {
 	k, i, v := cryptFlags()
-	if es, err := xcpts.EncryptString(k, i, v); err != nil {
+	es, err := xcpts.EncryptString(k, i, v)
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
-	} else {
-		fmt.Println(es)
+		os.Exit(app.ExitErrCMD)
 	}
+	fmt.Println(es)
 }
 
 func (s *service) doDecrypt() {
 	k, i, v := cryptFlags()
-	if ds, err := xcpts.DecryptString(k, i, v); err != nil {
+	ds, err := xcpts.DecryptString(k, i, v)
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
-	} else {
-		fmt.Println(ds)
+		os.Exit(app.ExitErrCMD)
 	}
+	fmt.Println(ds)
 }
 
 func cryptFlags() (k, i, v string) {
@@ -368,9 +370,9 @@ func cryptFlags() (k, i, v string) {
 }
 
 func (s *service) doKMSEncrypt() {
-	kid, v := flag.Arg(1), flag.Arg(2)
-	if kid == "" {
-		fmt.Fprintln(os.Stderr, "Missing kmsencrypt <key-id>")
+	k, v := flag.Arg(1), flag.Arg(2)
+	if k == "" {
+		fmt.Fprintln(os.Stderr, "Missing kmsencrypt <key>")
 		os.Exit(app.ExitErrARG)
 	}
 	if v == "" {
@@ -381,10 +383,10 @@ func (s *service) doKMSEncrypt() {
 	ctx, cancel := context.WithTimeout(context.Background(), kmsDecryptTimeout)
 	defer cancel()
 
-	es, err := kmsutil.Encrypt(ctx, kid, v)
+	es, err := kmsutil.Encrypt(ctx, k, v)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(app.ExitErrCFG)
+		os.Exit(app.ExitErrCMD)
 	}
 	fmt.Println(es)
 }
@@ -402,7 +404,7 @@ func (s *service) doKMSDecrypt() {
 	es, err := kmsutil.Decrypt(ctx, v)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(app.ExitErrCFG)
+		os.Exit(app.ExitErrCMD)
 	}
 	fmt.Println(es)
 }

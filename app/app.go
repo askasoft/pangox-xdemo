@@ -21,6 +21,7 @@ import (
 
 const (
 	ExitErrARG int = iota + 10
+	ExitErrCMD
 	ExitErrCFG
 	ExitErrDB
 	ExitErrFSW
