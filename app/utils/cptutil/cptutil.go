@@ -1,29 +1,19 @@
 package cptutil
 
 import (
+	"github.com/askasoft/pango/cpt"
 	"github.com/askasoft/pangox/xwa/xcpts"
 )
 
 var (
 	ConfigCryptor   *xcpts.XCryptor
-	LoginCryptor    *xcpts.XCryptor
-	TokenCryptor    *xcpts.XCryptor
 	SettingCryptor  *xcpts.XCryptor
 	UserpassCryptor *xcpts.XCryptor
+	PwdrstCryptor   cpt.Cryptor
 )
 
 func Init(secret string) error {
 	configCryptor, err := xcpts.NewCryptor(secret, "config")
-	if err != nil {
-		return err
-	}
-
-	loginCryptor, err := xcpts.NewCryptor(secret, "login")
-	if err != nil {
-		return err
-	}
-
-	tokenCryptor, err := xcpts.NewCryptor(secret, "token")
 	if err != nil {
 		return err
 	}
@@ -38,10 +28,14 @@ func Init(secret string) error {
 		return err
 	}
 
+	pwdrstCryptor, err := cpt.NewAes256GCMCryptor(secret, "pwdrst")
+	if err != nil {
+		return err
+	}
+
 	ConfigCryptor = configCryptor
-	LoginCryptor = loginCryptor
-	TokenCryptor = tokenCryptor
 	SettingCryptor = settingCryptor
+	PwdrstCryptor = pwdrstCryptor
 	UserpassCryptor = userpassCryptor
 	return nil
 }
