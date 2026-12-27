@@ -8,16 +8,12 @@ import (
 	"github.com/xlzd/gotp"
 )
 
-func NewSecret(s string) string {
-	var encoder = base32.StdEncoding.WithPadding(base32.NoPadding)
-	secret := encoder.EncodeToString(str.UnsafeBytes(s))
-	return secret
+func encodeSecret(s string) string {
+	return base32.StdEncoding.EncodeToString(str.UnsafeBytes(s))
 }
 
 func NewTOTP(secret string, interval time.Duration) *gotp.TOTP {
-	secret = NewSecret(secret)
-	totp := gotp.NewTOTP(secret, 6, int(interval.Seconds()), nil)
-	return totp
+	return gotp.NewTOTP(encodeSecret(secret), 6, int(interval.Seconds()), nil)
 }
 
 func TOTPVerify(totp *gotp.TOTP, interval time.Duration, passcode string) bool {
