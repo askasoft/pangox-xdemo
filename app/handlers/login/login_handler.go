@@ -63,7 +63,7 @@ func loginFindUser(c *xin.Context) (up *UserPass, mu *models.User, ok bool) {
 		return
 	}
 
-	au, err := tenant.Authenticate(c, up.Username, up.Password)
+	au, err := tenant.LoginAuthenticate(c, up.Username, up.Password)
 	if err != nil {
 		c.AddError(err)
 		c.JSON(http.StatusInternalServerError, middles.E(c))

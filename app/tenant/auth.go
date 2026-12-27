@@ -24,8 +24,12 @@ var noUser = &models.User{}
 // USERS write lock
 var muUSERS sync.Mutex
 
+func (tt *Tenant) authUserCacheKey(username string) string {
+	return string(tt.Schema) + "/" + username
+}
+
 func (tt *Tenant) FindAuthUser(username string) (*models.User, error) {
-	k := string(tt.Schema) + "/" + username
+	k := tt.authUserCacheKey(username)
 
 	if u, ok := app.USERS.Get(k); ok {
 		if u.ID == 0 {
@@ -45,6 +49,12 @@ func (tt *Tenant) FindAuthUser(username string) (*models.User, error) {
 		return u, nil
 	}
 
+	return tt.reloadAuthUser(username)
+}
+
+func (tt *Tenant) reloadAuthUser(username string) (*models.User, error) {
+	k := tt.authUserCacheKey(username)
+
 	u, err := tt.GetActiveUserByEmail(app.SDB(), username)
 	if err != nil {
 		if errors.Is(err, sqlx.ErrNoRows) {
@@ -59,13 +69,13 @@ func (tt *Tenant) FindAuthUser(username string) (*models.User, error) {
 }
 
 func (tt *Tenant) RevokeUser(username string) {
-	k := string(tt.Schema) + "/" + username
+	k := tt.authUserCacheKey(username)
 
 	app.USERS.Remove(k)
 }
 
 func (tt *Tenant) CacheUser(u *models.User) {
-	k := string(tt.Schema) + "/" + u.Email
+	k := tt.authUserCacheKey(u.Email)
 
 	app.USERS.Set(k, u)
 }
@@ -193,14 +203,10 @@ func ldapAuthencate(c *xin.Context, username, password string) (*models.User, er
 		}
 	}
 
-	if au == nil {
-		return nil, nil
-	}
-
 	return au, nil
 }
 
-func Authenticate(c *xin.Context, username, password string) (middleware.AuthUser, error) {
+func LoginAuthenticate(c *xin.Context, username, password string) (middleware.AuthUser, error) {
 	tt := Get(c)
 
 	if tt.IsLDAPLogin() {
@@ -211,6 +217,14 @@ func Authenticate(c *xin.Context, username, password string) (middleware.AuthUse
 		return au, nil
 	}
 
+	au, err := tt.reloadAuthUser(username)
+	if err != nil || au == nil || au.GetPassword() != password {
+		return nil, err // prevent nil interface
+	}
+	return au, nil
+}
+
+func Authenticate(c *xin.Context, username, password string) (middleware.AuthUser, error) {
 	return findAuthUser(c, username, password)
 }
 
